@@ -1,0 +1,35 @@
+### VS Code REST Client / JetBrains HTTP client. Cookies are kept automatically by the client.
+@base = http://localhost:9080/api
+
+### Register
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "firstName": "Ada", "lastName": "Lovelace", "email": "ada@example.com", "password": "password123", "role": "user" }
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ada@example.com", "password": "password123" }
+
+### Current user
+GET {{base}}/auth/me
+
+### Create a post
+POST {{base}}/posts
+Content-Type: application/json
+
+{ "content": "Hello LinkedIn clone!" }
+
+### Feed (paginated)
+GET {{base}}/posts?page=1&limit=10
+
+### Search everything
+GET {{base}}/search?q=engineer&type=all
+
+### Jobs with filters
+GET {{base}}/jobs?q=engineer&location=remote&type=full-time
+
+### Logout
+POST {{base}}/auth/logout
