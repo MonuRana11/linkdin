@@ -1,5 +1,9 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 dotenv.config();
+
+const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 const isTest = process.env.NODE_ENV === "test";
 
@@ -15,6 +19,8 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   cookieDays: Number(process.env.COOKIE_EXPIRES_DAYS) || 7,
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  // Built frontend (frontend/dist). When it exists the API also serves the website (single-origin deploy).
+  frontendDist: path.resolve(backendRoot, process.env.FRONTEND_DIST || "../frontend/dist"),
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME,
     apiKey: process.env.CLOUDINARY_API_KEY,
